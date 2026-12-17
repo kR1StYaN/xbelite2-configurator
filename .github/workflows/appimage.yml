@@ -1,0 +1,68 @@
+name: AppImage
+
+# Pushing a tag such as gui-v0.2.0 tests and builds the graphical version and
+# publishes the AppImage as a release. The gui- prefix keeps these apart from
+# upstream's v* tags, which release the terminal version (release.yml).
+# A manual run only builds; the AppImage is then attached to the run.
+on:
+  push:
+    tags:
+      - "gui-v[0-9]+.[0-9]+.[0-9]+*"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build AppImage
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build
+        run: |
+          version=dev-${GITHUB_SHA::7}
+          if [[ "$GITHUB_REF_TYPE" == tag ]]; then version=${GITHUB_REF_NAME#gui-v}; fi
+          packaging/build-appimage.sh "$version"
+          cd dist && sha256sum Xbox-Elite-2-x86_64.AppImage >Xbox-Elite-2-x86_64.AppImage.sha256
+
+      - name: Test
+        run: |
+          podman run --rm -v "$PWD:/src" -v xbelite2-gocache:/go -w /src localhost/xbelite2-build \
+            bash -c 'go vet -buildvcs=false ./... && go test -buildvcs=false ./...'
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: appimage
+          path: dist/*
+          if-no-files-found: error
+
+  release:
+    name: Publish release
+    if: github.ref_type == 'tag'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      TAG: ${{ github.ref_name }}
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: appimage
+          path: dist
+
+      - name: Create release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          flags=()
+          if [[ "${TAG#gui-v}" == *-* ]]; then flags+=(--prerelease); fi
+          gh release create "$TAG" dist/* \
+            --repo "$GITHUB_REPOSITORY" \
+            --title "Xbox Elite 2 GUI ${TAG#gui-v}" \
+            --notes "Graphical configurator for Linux x86_64 (German interface). Download the AppImage, make it executable and start it; connect the controller with a USB cable. Needs GTK 3, WebKitGTK 4.1 and glibc 2.41 or newer." \
+            --verify-tag \
+            "${flags[@]}"

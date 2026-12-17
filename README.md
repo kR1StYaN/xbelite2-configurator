@@ -15,6 +15,10 @@ backs a profile up to `~/.local/share/xbelite2-gui/backups` before every write. 
 interface is in German. Firmware updates and calibration are left out on purpose; use the
 terminal version for those.
 
+Download the AppImage from the
+[releases page](https://github.com/kR1StYaN/xbelite2-configurator/releases), make it
+executable and start it. Or build it yourself:
+
 ```sh
 packaging/build-appimage.sh            # needs podman; writes dist/Xbox-Elite-2-x86_64.AppImage
 dist/Xbox-Elite-2-x86_64.AppImage -demo   # try it without a controller
