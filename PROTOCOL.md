@@ -58,6 +58,10 @@ all four of its pages (`20, 26, 21, 27`), then sent INIT and COMMIT, then read t
 `00` disabled, `04` A, `05` B, `06` X, `07` Y, `08` D-pad Up, `09` Down, `0a` Left,
 `0b` Right, `0c` LB, `0d` RB, `0e` LS click, `0f` RS click.
 
+`10` LT, `11` RT, `12` left stick up, `13` down, `14` left, `15` right, `16` right stick up,
+`17` down, `18` left, `19` right. Each gives full deflection. Confirmed on a controller by
+writing every code to a paddle and reading the input reports.
+
 The pairs A/B/X/Y = `04..07` and paddle bit order are confirmed by the button-press capture.
 The paddles were pressed in order bit `0x08`, `0x02`, `0x04`, `0x01` and the controller
 reported X, A, Y, B. That matches profile 1's paddle bytes `05 04 07 06` read in position order.

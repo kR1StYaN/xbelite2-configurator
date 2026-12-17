@@ -7,6 +7,23 @@ color. Settings are stored on the controller itself, so they apply everywhere af
 
 The protocol was decoded from USB captures of Xbox Accessories. See [PROTOCOL.md](PROTOCOL.md).
 
+## Graphical version (this fork)
+
+`cmd/xbelite2-gui` is a window for the same job: click a paddle or button, pick what it
+should do, save. It also sets profile color and vibration, shows held buttons live, and
+backs a profile up to `~/.local/share/xbelite2-gui/backups` before every write. The
+interface is in German. Firmware updates and calibration are left out on purpose; use the
+terminal version for those.
+
+```sh
+packaging/build-appimage.sh            # needs podman; writes dist/Xbox-Elite-2-x86_64.AppImage
+dist/Xbox-Elite-2-x86_64.AppImage -demo   # try it without a controller
+```
+
+The AppImage needs GTK 3 and WebKitGTK 4.1 from the host and glibc 2.41 or newer. It never
+runs as root. On first use it offers to install a udev rule
+(`/etc/udev/rules.d/70-xbox-elite2.rules`) through the desktop's password dialog.
+
 ## Install
 
 With [Homebrew](https://brew.sh) on macOS or Linux:
@@ -140,7 +157,6 @@ in `internal/fixture`.
 
 These never appeared in the captures, so they aren't decoded:
 - choosing which button acts as the shift button
-- mapping a paddle to a trigger
 - keyboard mappings
 - stick curves and trigger dead zones
 

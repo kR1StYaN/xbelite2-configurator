@@ -12,3 +12,6 @@
 
 # local firmware capture and images (account IDs, Microsoft's binaries)
 /.tmp/
+
+# AppImage builds
+/dist/

@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Xbox Elite 2</title>
+<link rel="stylesheet" href="style.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+<header>
+  <nav id="profiles" role="tablist" aria-label="Profil"></nav>
+  <p id="status" role="status"></p>
+</header>
+
+<main id="notice" hidden>
+  <h1 id="notice-title"></h1>
+  <p id="notice-text"></p>
+  <button id="notice-action" class="primary"></button>
+</main>
+
+<main id="editor" hidden>
+  <section class="stage" aria-label="Controller">
+    <div class="segment" role="group" aria-label="Ebene">
+      <button data-mode="normal">Normal</button>
+      <button data-mode="shift">Shift</button>
+    </div>
+    <svg id="pad" viewBox="40 -18 560 398" role="group" aria-label="Tasten auf der Vorderseite">
+      <path class="body" d="M205 70C170 62 130 75 112 110C80 170 55 270 62 330C66 372 110 384 140 350C165 322 185 290 225 286L415 286C455 290 475 322 500 350C530 384 574 372 578 330C585 270 560 170 528 110C510 75 470 62 435 70C400 78 240 78 205 70Z"/>
+      <circle class="deco" cx="320" cy="104" r="15"/>
+      <rect class="deco" data-live="View" x="284" y="140" width="20" height="11" rx="5.5"/>
+      <rect class="deco" data-live="Menu" x="336" y="140" width="20" height="11" rx="5.5"/>
+      <g id="leds"><circle cx="308" cy="176" r="3"/><circle cx="320" cy="176" r="3"/><circle cx="332" cy="176" r="3"/></g>
+    </svg>
+    <div id="paddles" role="group" aria-label="Paddles auf der Rückseite"></div>
+    <p class="hint">Paddles auf der Rückseite, links und rechts aus deiner Sicht.
+      <button id="preset" class="link">Alle vier aufs D-Pad legen</button></p>
+    <p class="hint" id="shift-hint" hidden>Diese Belegung gilt, solange die Shift-Taste des Profils gehalten wird. Welche Taste das ist, kann dieses Programm nicht ändern.</p>
+  </section>
+
+  <aside>
+    <section id="target">
+      <h2 id="target-title"></h2>
+      <p>löst aus</p>
+      <div id="outputs"></div>
+      <button id="default" class="link"></button>
+    </section>
+    <section>
+      <h2>Profilfarbe</h2>
+      <div id="colors"></div>
+    </section>
+    <section>
+      <h2>Vibration</h2>
+      <div id="vibration"></div>
+      <button id="rumble" class="link">Gespeicherte Stärke testen</button>
+    </section>
+    <details id="backups">
+      <summary>Backups</summary>
+      <ul></ul>
+    </details>
+  </aside>
+</main>
+
+<footer id="bar" hidden>
+  <p id="changes" role="status"></p>
+  <button id="discard">Verwerfen</button>
+  <button id="save" class="primary">Auf Controller speichern</button>
+</footer>
+
+<dialog id="confirm">
+  <p></p>
+  <form method="dialog"><button value="no">Abbrechen</button><button value="yes" class="primary">Wiederherstellen</button></form>
+</dialog>
+</body>
+</html>

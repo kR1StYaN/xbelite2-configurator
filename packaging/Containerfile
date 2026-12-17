@@ -1,0 +1,6 @@
+FROM docker.io/library/golang:1.27
+RUN apt-get update -qq && DEBIAN_FRONTEND=noninteractive apt-get install -y -qq --no-install-recommends \
+      libwebkit2gtk-4.1-dev libusb-1.0-0-dev libudev-dev pkg-config desktop-file-utils file >/dev/null
+# Both are rolling releases; when upstream replaces them, check and update the checksums.
+ADD --checksum=sha256:e8c1169c4af66c3184d7ee110713d4be04befe671fa358e2c1591ee840553b03 --chmod=755 https://github.com/AppImage/appimagetool/releases/download/continuous/appimagetool-x86_64.AppImage /opt/appimagetool
+ADD --checksum=sha256:617aa77314d57c8b8e4fae9c3f0b35af7b30d5529cb69e98f64f92510ed98a46 --chmod=755 https://github.com/AppImage/type2-runtime/releases/download/continuous/runtime-x86_64 /opt/runtime

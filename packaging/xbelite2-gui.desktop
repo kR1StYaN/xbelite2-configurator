@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Xbox Elite 2
+Comment=Profile des Xbox Elite Series 2 Controllers einstellen
+Exec=xbelite2-gui
+Icon=xbelite2-gui
+Categories=Settings;HardwareSettings;
+Keywords=Controller;Gamepad;Paddle;Xbox;
+StartupWMClass=xbelite2-gui
